@@ -1,0 +1,94 @@
+{% include 'overall_header.html' %}
+
+<h1>{L_ACP_RESIZE_SETTINGS}</h1>
+
+<form id="acp_resize_settings" method="post" action="{U_ACTION}">
+
+	<fieldset>
+		<legend>{L_ACP_RESIZE_STATS}</legend>
+		<dl>
+			<dt><label>{L_ACP_RESIZE_TOTAL_SAVED}:</label></dt>
+			<dd><strong>{{ RESIZE_TOTAL_SAVED }}</strong></dd>
+		</dl>
+		<dl>
+			<dt><label>{L_ACP_RESIZE_FILES_PROCESSED}:</label></dt>
+			<dd><strong>{{ RESIZE_FILES_PROCESSED }}</strong></dd>
+		</dl>
+		<dl>
+			<dt><label>{L_ACP_RESIZE_LAST_SCAN}:</label></dt>
+			<dd><strong>{{ RESIZE_LAST_SCAN }}</strong></dd>
+		</dl>
+	</fieldset>
+
+	<fieldset>
+		<legend>{L_ACP_RESIZE_COMPRESSION_SETTINGS}</legend>
+		<dl>
+			<dt>
+				<label for="resize_jpeg_quality">{L_ACP_RESIZE_JPEG_QUALITY}:</label>
+				<br /><span>{L_ACP_RESIZE_JPEG_QUALITY_EXPLAIN}</span>
+			</dt>
+			<dd>
+				<input type="number" id="resize_jpeg_quality" name="resize_jpeg_quality" value="{{ RESIZE_JPEG_QUALITY }}" min="1" max="100" class="inputbox autowidth" />
+			</dd>
+		</dl>
+		<dl>
+			<dt>
+				<label for="resize_min_filesize">{L_ACP_RESIZE_MIN_FILESIZE}:</label>
+				<br /><span>{L_ACP_RESIZE_MIN_FILESIZE_EXPLAIN}</span>
+			</dt>
+			<dd>
+				<input type="number" id="resize_min_filesize" name="resize_min_filesize" value="{{ RESIZE_MIN_FILESIZE }}" min="0" class="inputbox autowidth" /> KB
+			</dd>
+		</dl>
+		<dl>
+			<dt>
+				<label for="resize_max_width">{L_ACP_RESIZE_MAX_WIDTH}:</label>
+				<br /><span>{L_ACP_RESIZE_MAX_WIDTH_EXPLAIN}</span>
+			</dt>
+			<dd>
+				<input type="number" id="resize_max_width" name="resize_max_width" value="{{ RESIZE_MAX_WIDTH }}" min="0" class="inputbox autowidth" /> px
+			</dd>
+		</dl>
+		<dl>
+			<dt>
+				<label for="resize_max_height">{L_ACP_RESIZE_MAX_HEIGHT}:</label>
+				<br /><span>{L_ACP_RESIZE_MAX_HEIGHT_EXPLAIN}</span>
+			</dt>
+			<dd>
+				<input type="number" id="resize_max_height" name="resize_max_height" value="{{ RESIZE_MAX_HEIGHT }}" min="0" class="inputbox autowidth" /> px
+			</dd>
+		</dl>
+	</fieldset>
+
+	<fieldset>
+		<legend>{L_ACP_RESIZE_BATCH_SETTINGS}</legend>
+		<dl>
+			<dt>
+				<label for="resize_batch_size">{L_ACP_RESIZE_BATCH_SIZE}:</label>
+				<br /><span>{L_ACP_RESIZE_BATCH_SIZE_EXPLAIN}</span>
+			</dt>
+			<dd>
+				<input type="number" id="resize_batch_size" name="resize_batch_size" value="{{ RESIZE_BATCH_SIZE }}" min="1" max="200" class="inputbox autowidth" />
+			</dd>
+		</dl>
+		<dl>
+			<dt>
+				<label for="resize_batch_timeout">{L_ACP_RESIZE_BATCH_TIMEOUT}:</label>
+				<br /><span>{L_ACP_RESIZE_BATCH_TIMEOUT_EXPLAIN}</span>
+			</dt>
+			<dd>
+				<input type="number" id="resize_batch_timeout" name="resize_batch_timeout" value="{{ RESIZE_BATCH_TIMEOUT }}" min="5" max="300" class="inputbox autowidth" /> {L_SECONDS}
+			</dd>
+		</dl>
+	</fieldset>
+
+	<fieldset class="submit-buttons">
+		<input type="hidden" name="action" value="save" />
+		{{ S_FORM_TOKEN }}
+		<input type="submit" name="submit" value="{L_SUBMIT}" class="button1" />
+		<input type="reset" value="{L_RESET}" class="button2" />
+	</fieldset>
+
+</form>
+
+{% include 'overall_footer.html' %}

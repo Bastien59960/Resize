@@ -1,0 +1,107 @@
+{% include 'overall_header.html' %}
+
+<h1>{L_ACP_RESIZE_SCAN}</h1>
+
+<p>{L_ACP_RESIZE_SCAN_EXPLAIN}</p>
+
+<fieldset>
+	<legend>{L_ACP_RESIZE_OVERVIEW}</legend>
+	<dl>
+		<dt><label>{L_ACP_RESIZE_FILES_PATH}:</label></dt>
+		<dd><code>{{ FILES_PATH }}</code></dd>
+	</dl>
+	<dl>
+		<dt><label>{L_ACP_RESIZE_TOTAL_FILES}:</label></dt>
+		<dd><strong>{{ TOTAL_FILES }}</strong></dd>
+	</dl>
+	<dl>
+		<dt><label>{L_ACP_RESIZE_TOTAL_SIZE}:</label></dt>
+		<dd><strong>{{ TOTAL_SIZE }}</strong></dd>
+	</dl>
+</fieldset>
+
+<fieldset>
+	<legend>{L_ACP_RESIZE_BY_CATEGORY}</legend>
+	<table class="table1">
+		<thead>
+			<tr>
+				<th>{L_ACP_RESIZE_CATEGORY}</th>
+				<th>{L_ACP_RESIZE_COUNT}</th>
+				<th>{L_ACP_RESIZE_SIZE}</th>
+				<th>{L_ACP_RESIZE_PERCENT}</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for category in categories %}
+			<tr class="{% if loop.index is odd %}row1{% else %}row2{% endif %}">
+				<td>{{ category.NAME }}</td>
+				<td style="text-align: center;">{{ category.COUNT }}</td>
+				<td style="text-align: right;">{{ category.SIZE }}</td>
+				<td style="text-align: right;">
+					<div style="background: #e0e0e0; width: 100px; height: 16px; display: inline-block; border-radius: 3px; overflow: hidden;">
+						<div style="background: #4a90d9; width: {{ category.PERCENT }}%; height: 100%;"></div>
+					</div>
+					{{ category.PERCENT }}%
+				</td>
+			</tr>
+			{% else %}
+			<tr>
+				<td colspan="4">{L_NO_DATA}</td>
+			</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+</fieldset>
+
+<fieldset>
+	<legend>{L_ACP_RESIZE_BY_MIMETYPE}</legend>
+	<table class="table1">
+		<thead>
+			<tr>
+				<th>{L_ACP_RESIZE_MIMETYPE}</th>
+				<th>{L_ACP_RESIZE_COUNT}</th>
+				<th>{L_ACP_RESIZE_SIZE}</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for mimetype in mimetypes %}
+			<tr class="{% if loop.index is odd %}row1{% else %}row2{% endif %}">
+				<td><code>{{ mimetype.NAME }}</code></td>
+				<td style="text-align: center;">{{ mimetype.COUNT }}</td>
+				<td style="text-align: right;">{{ mimetype.SIZE }}</td>
+			</tr>
+			{% else %}
+			<tr>
+				<td colspan="3">{L_NO_DATA}</td>
+			</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+</fieldset>
+
+<fieldset>
+	<legend>{L_ACP_RESIZE_COMPRESSIBLE}</legend>
+	<p>{L_ACP_RESIZE_COMPRESSIBLE_EXPLAIN}</p>
+	<dl>
+		<dt><label>{L_ACP_RESIZE_MIN_FILESIZE}:</label></dt>
+		<dd>{{ MIN_FILESIZE }}</dd>
+	</dl>
+	<dl>
+		<dt><label>{L_ACP_RESIZE_COMPRESSIBLE_COUNT}:</label></dt>
+		<dd><strong>{{ COMPRESSIBLE_COUNT }}</strong> {L_ACP_RESIZE_JPEG_FILES}</dd>
+	</dl>
+	<dl>
+		<dt><label>{L_ACP_RESIZE_COMPRESSIBLE_SIZE}:</label></dt>
+		<dd><strong>{{ COMPRESSIBLE_SIZE }}</strong></dd>
+	</dl>
+	<dl>
+		<dt><label>{L_ACP_RESIZE_ESTIMATED_SAVINGS}:</label></dt>
+		<dd><strong style="color: #228B22;">{{ ESTIMATED_SAVINGS }}</strong> <small>({L_ACP_RESIZE_ESTIMATED_SAVINGS_NOTE})</small></dd>
+	</dl>
+</fieldset>
+
+<fieldset class="submit-buttons">
+	<a href="{{ U_COMPRESS }}" class="button1">{L_ACP_RESIZE_GO_TO_COMPRESS}</a>
+</fieldset>
+
+{% include 'overall_footer.html' %}

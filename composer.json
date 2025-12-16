@@ -1,0 +1,32 @@
+{
+	"name": "bastien59960/resize",
+	"type": "phpbb-extension",
+	"description": "Scan and compress images in phpBB files directory to save disk space",
+	"homepage": "https://github.com/Bastien59960/phpbb-resize",
+	"version": "1.0.0",
+	"keywords": ["phpbb", "extension", "resize", "compress", "images", "optimization"],
+	"license": "GPL-2.0-only",
+	"authors": [
+		{
+			"name": "Bastien59960",
+			"role": "Developer"
+		}
+	],
+	"require": {
+		"php": ">=7.4.0",
+		"ext-gd": "*",
+		"phpbb/phpbb": ">=3.3.0,<4.0.0@dev",
+		"composer/installers": "~1.0"
+	},
+	"extra": {
+		"display-name": "Image Resize & Compress",
+		"soft-require": {
+			"phpbb/phpbb": ">=3.3.0,<4.0.0@dev"
+		}
+	},
+	"autoload": {
+		"psr-4": {
+			"bastien59960\\resize\\": "./"
+		}
+	}
+}

@@ -1,0 +1,39 @@
+imports:
+    - { resource: 'parameters.yml' }
+
+services:
+    # File Scanner Service - handles scanning files directory with timeout management
+    bastien59960.resize.service.file_scanner:
+        class: bastien59960\resize\service\file_scanner
+        arguments:
+            - '@dbal.conn'
+            - '@config'
+            - '%core.root_path%'
+            - '%tables.attachments%'
+
+    # Image Compressor Service - handles JPEG compression
+    bastien59960.resize.service.image_compressor:
+        class: bastien59960\resize\service\image_compressor
+        arguments:
+            - '@dbal.conn'
+            - '@config'
+            - '@log'
+            - '@user'
+            - '%core.root_path%'
+            - '%tables.attachments%'
+
+    # ACP Controller
+    bastien59960.resize.controller.admin:
+        class: bastien59960\resize\controller\admin_controller
+        arguments:
+            - '@dbal.conn'
+            - '@config'
+            - '@request'
+            - '@template'
+            - '@language'
+            - '@log'
+            - '@user'
+            - '@bastien59960.resize.service.file_scanner'
+            - '@bastien59960.resize.service.image_compressor'
+            - '%core.root_path%'
+            - '%core.php_ext%'

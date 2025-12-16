@@ -1,0 +1,229 @@
+{% include 'overall_header.html' %}
+
+<h1>{L_ACP_RESIZE_COMPRESS}</h1>
+
+{% if S_SHOW_RESULTS %}
+<fieldset>
+	<legend>{L_ACP_RESIZE_RESULTS}</legend>
+	<div class="successbox">
+		<p>{L_ACP_RESIZE_COMPRESSION_COMPLETE}</p>
+	</div>
+	<dl>
+		<dt><label>{L_ACP_RESIZE_PROCESSED}:</label></dt>
+		<dd><strong>{{ RESULTS_PROCESSED }}</strong></dd>
+	</dl>
+	<dl>
+		<dt><label>{L_ACP_RESIZE_SUCCESS}:</label></dt>
+		<dd><strong style="color: #228B22;">{{ RESULTS_SUCCESS }}</strong></dd>
+	</dl>
+	<dl>
+		<dt><label>{L_ACP_RESIZE_SKIPPED}:</label></dt>
+		<dd><strong>{{ RESULTS_SKIPPED }}</strong> <small>({L_ACP_RESIZE_SKIPPED_EXPLAIN})</small></dd>
+	</dl>
+	<dl>
+		<dt><label>{L_ACP_RESIZE_FAILED}:</label></dt>
+		<dd><strong style="color: {% if RESULTS_FAILED > 0 %}#DC143C{% else %}inherit{% endif %};">{{ RESULTS_FAILED }}</strong></dd>
+	</dl>
+	<dl>
+		<dt><label>{L_ACP_RESIZE_SPACE_SAVED}:</label></dt>
+		<dd><strong style="color: #228B22;">{{ RESULTS_SAVED }}</strong></dd>
+	</dl>
+
+	{% if results %}
+	<h3>{L_ACP_RESIZE_DETAILS}</h3>
+	<table class="table1">
+		<thead>
+			<tr>
+				<th>{L_ACP_RESIZE_FILENAME}</th>
+				<th>{L_ACP_RESIZE_STATUS}</th>
+				<th>{L_ACP_RESIZE_ORIGINAL}</th>
+				<th>{L_ACP_RESIZE_NEW}</th>
+				<th>{L_ACP_RESIZE_SAVED}</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for result in results %}
+			<tr class="{% if loop.index is odd %}row1{% else %}row2{% endif %}">
+				<td>{{ result.FILENAME }}</td>
+				<td>
+					{% if result.SUCCESS %}
+						{% if result.SKIPPED %}
+							<span style="color: #FFA500;">{L_ACP_RESIZE_STATUS_SKIPPED}</span>
+						{% else %}
+							<span style="color: #228B22;">{L_ACP_RESIZE_STATUS_SUCCESS}</span>
+						{% endif %}
+					{% else %}
+						<span style="color: #DC143C;">{L_ACP_RESIZE_STATUS_FAILED}</span>
+						{% if result.ERROR %}<br /><small>{{ result.ERROR }}</small>{% endif %}
+					{% endif %}
+				</td>
+				<td style="text-align: right;">{{ result.ORIGINAL_SIZE }}</td>
+				<td style="text-align: right;">{{ result.NEW_SIZE }}</td>
+				<td style="text-align: right;">{{ result.SAVED }}</td>
+			</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+	{% endif %}
+</fieldset>
+<hr />
+{% endif %}
+
+<!-- Statistiques générales -->
+<fieldset>
+	<legend>{L_ACP_RESIZE_OVERVIEW}</legend>
+	<div style="display: flex; flex-wrap: wrap; gap: 20px;">
+		<div style="flex: 1; min-width: 200px;">
+			<dl>
+				<dt><label>{L_ACP_RESIZE_FILES_PATH}:</label></dt>
+				<dd><code>{{ FILES_PATH }}</code></dd>
+			</dl>
+			<dl>
+				<dt><label>{L_ACP_RESIZE_TOTAL_FILES}:</label></dt>
+				<dd><strong>{{ TOTAL_FILES }}</strong></dd>
+			</dl>
+			<dl>
+				<dt><label>{L_ACP_RESIZE_TOTAL_SIZE}:</label></dt>
+				<dd><strong>{{ TOTAL_SIZE }}</strong></dd>
+			</dl>
+		</div>
+		<div style="flex: 1; min-width: 200px; background: #f5f5f5; padding: 10px; border-radius: 5px;">
+			<h3 style="margin-top: 0;">{L_ACP_RESIZE_COMPRESSIBLE}</h3>
+			<dl>
+				<dt><label>{L_ACP_RESIZE_COMPRESSIBLE_COUNT}:</label></dt>
+				<dd><strong>{{ COMPRESSIBLE_COUNT }}</strong> {L_ACP_RESIZE_JPEG_FILES}</dd>
+			</dl>
+			<dl>
+				<dt><label>{L_ACP_RESIZE_COMPRESSIBLE_SIZE}:</label></dt>
+				<dd><strong>{{ COMPRESSIBLE_SIZE }}</strong></dd>
+			</dl>
+			<dl>
+				<dt><label>{L_ACP_RESIZE_ESTIMATED_SAVINGS}:</label></dt>
+				<dd><strong style="color: #228B22;">{{ ESTIMATED_SAVINGS }}</strong></dd>
+			</dl>
+		</div>
+		<div style="flex: 1; min-width: 200px; background: #e8f5e9; padding: 10px; border-radius: 5px;">
+			<h3 style="margin-top: 0;">{L_ACP_RESIZE_STATS}</h3>
+			<dl>
+				<dt><label>{L_ACP_RESIZE_TOTAL_SAVED}:</label></dt>
+				<dd><strong style="color: #228B22;">{{ RESIZE_TOTAL_SAVED }}</strong></dd>
+			</dl>
+			<dl>
+				<dt><label>{L_ACP_RESIZE_FILES_PROCESSED}:</label></dt>
+				<dd><strong>{{ RESIZE_FILES_PROCESSED }}</strong></dd>
+			</dl>
+		</div>
+	</div>
+</fieldset>
+
+<!-- Répartition par catégorie (collapsible) -->
+<fieldset>
+	<legend><a href="#" onclick="var el=document.getElementById('cat_details'); el.style.display = el.style.display === 'none' ? 'block' : 'none'; return false;">{L_ACP_RESIZE_BY_CATEGORY} [+/-]</a></legend>
+	<div id="cat_details" style="display: none;">
+		<table class="table1">
+			<thead>
+				<tr>
+					<th>{L_ACP_RESIZE_CATEGORY}</th>
+					<th>{L_ACP_RESIZE_COUNT}</th>
+					<th>{L_ACP_RESIZE_SIZE}</th>
+					<th>{L_ACP_RESIZE_PERCENT}</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% for category in categories %}
+				<tr class="{% if loop.index is odd %}row1{% else %}row2{% endif %}">
+					<td>{{ category.NAME }}</td>
+					<td style="text-align: center;">{{ category.COUNT }}</td>
+					<td style="text-align: right;">{{ category.SIZE }}</td>
+					<td style="text-align: right;">
+						<div style="background: #e0e0e0; width: 100px; height: 16px; display: inline-block; border-radius: 3px; overflow: hidden;">
+							<div style="background: #4a90d9; width: {{ category.PERCENT }}%; height: 100%;"></div>
+						</div>
+						{{ category.PERCENT }}%
+					</td>
+				</tr>
+				{% else %}
+				<tr>
+					<td colspan="4">{L_NO_DATA}</td>
+				</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+</fieldset>
+
+<!-- Paramètres actuels -->
+<fieldset>
+	<legend>{L_ACP_RESIZE_CURRENT_SETTINGS}</legend>
+	<div style="display: flex; flex-wrap: wrap; gap: 15px;">
+		<span><strong>{L_ACP_RESIZE_JPEG_QUALITY}:</strong> {{ JPEG_QUALITY }}%</span>
+		<span><strong>{L_ACP_RESIZE_MAX_DIMENSIONS}:</strong> {{ MAX_WIDTH }} x {{ MAX_HEIGHT }} px</span>
+		<span><strong>{L_ACP_RESIZE_MIN_FILESIZE}:</strong> {{ MIN_FILESIZE }}</span>
+	</div>
+</fieldset>
+
+<!-- Liste des images compressibles -->
+<fieldset>
+	<legend>{L_ACP_RESIZE_COMPRESSIBLE_IMAGES} ({{ COMPRESSIBLE_COUNT }})</legend>
+
+	{% if HAS_IMAGES %}
+	<form id="acp_resize_compress" method="post" action="{{ U_ACTION }}">
+
+		<p>{L_ACP_RESIZE_COMPRESS_EXPLAIN}</p>
+
+		<table class="table1">
+			<thead>
+				<tr>
+					<th style="width: 30px;"><input type="checkbox" id="select_all" /></th>
+					<th>{L_ACP_RESIZE_FILENAME}</th>
+					<th>{L_ACP_RESIZE_SIZE}</th>
+					<th>{L_ACP_RESIZE_DATE}</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% for image in images %}
+				<tr class="{% if loop.index is odd %}row1{% else %}row2{% endif %}">
+					<td><input type="checkbox" name="selected[]" value="{{ image.ATTACH_ID }}" class="image-checkbox" /></td>
+					<td>
+						<strong>{{ image.FILENAME }}</strong>
+						<br /><small><code>{{ image.PHYSICAL }}</code></small>
+					</td>
+					<td style="text-align: right;">{{ image.FILESIZE }}</td>
+					<td>{{ image.FILETIME }}</td>
+				</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+
+		{% if TOTAL_PAGES > 1 %}
+		<div class="pagination" style="margin: 10px 0;">
+			{L_ACP_RESIZE_PAGE} {{ CURRENT_PAGE }} / {{ TOTAL_PAGES }}
+			{% if U_PREV_PAGE %}<a href="{{ U_PREV_PAGE }}" class="button2">&laquo; {L_PREVIOUS}</a>{% endif %}
+			{% if U_NEXT_PAGE %}<a href="{{ U_NEXT_PAGE }}" class="button2">{L_NEXT} &raquo;</a>{% endif %}
+		</div>
+		{% endif %}
+
+		<fieldset class="submit-buttons">
+			{{ S_FORM_TOKEN }}
+			<input type="submit" name="submit" value="{L_ACP_RESIZE_COMPRESS_SELECTED}" class="button2" />
+			<input type="submit" name="submit" value="{L_ACP_RESIZE_COMPRESS_BATCH}" class="button1" onclick="document.querySelectorAll('.image-checkbox').forEach(c => c.checked = false);" />
+		</fieldset>
+
+	</form>
+
+	<script>
+		document.getElementById('select_all').addEventListener('change', function() {
+			document.querySelectorAll('.image-checkbox').forEach(function(checkbox) {
+				checkbox.checked = this.checked;
+			}, this);
+		});
+	</script>
+
+	{% else %}
+	<div class="successbox">
+		<p>{L_ACP_RESIZE_NO_COMPRESSIBLE}</p>
+	</div>
+	{% endif %}
+</fieldset>
+
+{% include 'overall_footer.html' %}

@@ -1,0 +1,2 @@
+parameters:
+    tables.attachments: '%core.table_prefix%attachments'
